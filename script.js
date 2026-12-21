@@ -295,95 +295,17 @@ function openGift() {
 }
 
 
-// SAVE RESPONSE
-
-async function saveResponse() {
-
-    try {
-
-        const response = await fetch("/save-response", {
-
-            method: "POST",
-
-            headers: {
-                "Content-Type": "application/json"
-            },
-
-            body: JSON.stringify({
-
-                name: visitorName,
-
-                answers: answers
-
-            })
-
-        });
-
-        const result = await response.json();
-
-        if (!response.ok || !result.success) {
-
-            throw new Error(
-                result.message || "Response could not be saved"
-            );
-
-        }
-
-        responseSaved = true;
-
-        return true;
-
-    } catch (error) {
-
-        console.error("Saving error:", error);
-
-        alert(
-            "Your response could not be saved. Please try again."
-        );
-
-        return false;
-    }
-}
-
-
-// FINAL ANSWER
-
-async function finish(answer) {
-
-    if (responseSaved) {
-        return;
-    }
-
+// FINAL ANSWER - NO SERVER OR SAVING REQUIRED
+function finish(answer) {
     answers["Would you like to meet me again?"] = answer;
-
-    const buttons = document.querySelectorAll("#final button");
-
-    buttons.forEach(button => {
-        button.disabled = true;
-    });
 
     document.getElementById("finalMessage").textContent =
         answer === "Yes"
         ? "Yayyy! Looking forward to it! 🥰💗"
         : "That's okay! Thank you for being honest. ❤️";
 
-    const saved = await saveResponse();
+    document.getElementById("savedMessage").textContent =
+        "Thank you for sharing this little moment! 💗";
 
-    if (saved) {
-
-        document.getElementById("savedMessage").textContent =
-            "Your answers have been saved successfully! 💗";
-
-        nextPage("complete");
-
-    } else {
-
-        buttons.forEach(button => {
-            button.disabled = false;
-        });
-
-        document.getElementById("finalMessage").textContent =
-            "Something went wrong. Please try again!";
-
-    }
+    nextPage("complete");
 }
