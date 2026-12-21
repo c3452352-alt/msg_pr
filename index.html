@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Little Something For You 💗</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="hearts-background"></div>
+
+<main class="container">
+
+    <!-- WELCOME PAGE -->
+
+    <section id="welcome" class="page active">
+
+        <h1>A Little Something For You 💗</h1>
+
+        <div class="big-emoji">💌</div>
+
+        <h2>Before we begin...</h2>
+
+        <input
+            type="text"
+            id="visitorName"
+            placeholder="Enter your name"
+            maxlength="80"
+        >
+
+        <p class="notice">
+            Your answers will be saved and visible to the person
+            who shared this website with you.
+        </p>
+
+        <button onclick="startSurprise()">
+            Start Surprise 💗
+        </button>
+
+    </section>
+
+
+    <!-- GENDER PAGE -->
+
+    <section id="gender" class="page">
+
+        <h1>Let's know you better! 🌸</h1>
+
+        <h2>Are you a Boy or a Girl?</h2>
+
+        <button onclick="selectGender('Boy')">
+            Boy 💙
+        </button>
+
+        <button onclick="selectGender('Girl')">
+            Girl 💗
+        </button>
+
+    </section>
+
+
+    <!-- FLOWER PAGE -->
+
+    <section id="flower" class="page">
+
+        <h1>A Little Flower For You 🌷</h1>
+
+        <div class="flower-scene">
+
+            <div class="person giver" id="giver">
+                👧🏻
+            </div>
+
+            <div class="hand-flower" id="handFlower">
+                💐
+            </div>
+
+            <div class="person receiver" id="receiver">
+                👦🏻
+            </div>
+
+        </div>
+
+        <h2 id="flowerMessage">
+            Someone has brought flowers for you!
+        </h2>
+
+        <button onclick="nextPage('shayari')">
+            Accept Flowers 💗
+        </button>
+
+    </section>
+
+
+    <!-- SHAYARI PAGE -->
+
+    <section id="shayari" class="page">
+
+        <h1>Some Words For You ❤️</h1>
+
+        <div class="shayari-box" id="shayariText"></div>
+
+        <button onclick="nextShayari()">
+            Next Shayari 🌹
+        </button>
+
+    </section>
+
+
+    <!-- QUESTIONS PAGE -->
+
+    <section id="questions" class="page">
+
+        <h1>Let's Talk! 💗</h1>
+
+        <div id="questionArea"></div>
+
+    </section>
+
+
+    <!-- FLOWER CHOICE -->
+
+    <section id="flowers" class="page">
+
+        <h1>One More Thing! 🌸</h1>
+
+        <h2>Which flower do you like the most?</h2>
+
+        <div class="flower-options">
+
+            <button onclick="chooseFlower('Rose 🌹')">
+                🌹 Rose
+            </button>
+
+            <button onclick="chooseFlower('Sunflower 🌻')">
+                🌻 Sunflower
+            </button>
+
+            <button onclick="chooseFlower('Tulip 🌷')">
+                🌷 Tulip
+            </button>
+
+            <button onclick="chooseFlower('Lily 🌺')">
+                🌺 Lily
+            </button>
+
+            <button onclick="chooseFlower('None of the above')">
+                None of the above
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- GIFT PAGE -->
+
+    <section id="gift" class="page">
+
+        <h1>A Special Gift For You 🎁</h1>
+
+        <p>Someone has prepared a little surprise!</p>
+
+        <div class="gift-container">
+
+            <div id="giftBox" onclick="openGift()">
+                🎁
+            </div>
+
+            <div id="giftSurprise">
+
+                <div class="gift-items">
+                    🧸 💖 🌹
+                </div>
+
+                <h2>Surprise! 🥰</h2>
+
+                <p>
+                    You deserve all the happiness in the world.
+                    Never stop smiling! 💗
+                </p>
+
+                <div class="gift-hearts">
+                    💗 💕 💖 💞
+                </div>
+
+            </div>
+
+        </div>
+
+        <button
+            id="giftNext"
+            onclick="nextPage('final')"
+            style="display:none;"
+        >
+            Continue 💌
+        </button>
+
+    </section>
+
+
+    <!-- FINAL PAGE -->
+
+    <section id="final" class="page">
+
+        <h1>One Last Question! 💌</h1>
+
+        <h2>Would you like to meet me again? 🥹</h2>
+
+        <button onclick="finish('Yes')">
+            YES 💗
+        </button>
+
+        <button onclick="finish('No')">
+            NO 🙈
+        </button>
+
+        <h3 id="finalMessage"></h3>
+
+    </section>
+
+
+    <!-- SUCCESS PAGE -->
+
+    <section id="complete" class="page">
+
+        <h1>Thank You! 💗</h1>
+
+        <div class="big-emoji">
+            🥰
+        </div>
+
+        <h2 id="savedMessage">
+            Your answers have been saved successfully! 💌
+        </h2>
+
+        <p>Your little surprise is complete! 🌸</p>
+
+    </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,317 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(
+        135deg,
+        #ffe1ec,
+        #e9ddff,
+        #fff3e6
+    );
+    min-height: 100vh;
+    color: #673b57;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 650px;
+    margin: 50px auto;
+}
+
+.page {
+    display: none;
+    background: rgba(255,255,255,0.9);
+    padding: 35px 20px;
+    border-radius: 25px;
+    box-shadow: 0 10px 35px rgba(100,50,100,0.15);
+    animation: appear 0.6s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+h1 {
+    color: #d64b86;
+    margin-bottom: 25px;
+}
+
+h2 {
+    margin: 20px 0;
+}
+
+button {
+    background: #e76b9c;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    margin: 10px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #c63d78;
+    transform: scale(1.06);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+input {
+    padding: 14px;
+    width: 85%;
+    max-width: 350px;
+    border: 2px solid #f2b6d0;
+    border-radius: 15px;
+    outline: none;
+    font-size: 16px;
+    margin: 15px;
+}
+
+.notice {
+    font-size: 13px;
+    margin: 10px auto;
+    max-width: 350px;
+}
+
+.big-emoji {
+    font-size: 80px;
+    margin: 20px;
+}
+
+/* FLOWER SCENE */
+
+.flower-scene {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 45px 0;
+    min-height: 150px;
+}
+
+.person {
+    font-size: 75px;
+    position: relative;
+}
+
+.giver {
+    animation: giverMove 2s infinite alternate;
+}
+
+.receiver {
+    animation: receiverMove 2s infinite alternate;
+}
+
+.hand-flower {
+    font-size: 45px;
+    animation: handover 3s ease-in-out infinite;
+}
+
+@keyframes giverMove {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(12px);
+    }
+}
+
+@keyframes receiverMove {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-8px);
+    }
+}
+
+@keyframes handover {
+    0% {
+        transform: translateX(-25px) scale(0.8);
+    }
+
+    50% {
+        transform: translateX(25px) scale(1.2);
+    }
+
+    100% {
+        transform: translateX(-25px) scale(0.8);
+    }
+}
+
+/* SHAYARI */
+
+.shayari-box {
+    font-size: 21px;
+    line-height: 1.8;
+    padding: 25px;
+    background: #fff0f7;
+    border-radius: 20px;
+    white-space: pre-line;
+    margin: 20px 0;
+}
+
+/* FLOWERS */
+
+.flower-options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* GIFT */
+
+.gift-container {
+    margin: 30px auto;
+}
+
+#giftBox {
+    font-size: 110px;
+    cursor: pointer;
+    display: inline-block;
+    animation: giftBounce 1s infinite alternate;
+}
+
+#giftSurprise {
+    display: none;
+    animation: appear 0.8s ease;
+}
+
+.gift-items {
+    font-size: 65px;
+    margin: 20px;
+    animation: giftAppear 1s ease;
+}
+
+.gift-hearts {
+    font-size: 35px;
+    margin: 20px;
+    animation: heartBeat 1s infinite alternate;
+}
+
+@keyframes giftBounce {
+    from {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    to {
+        transform: translateY(-15px) rotate(5deg);
+    }
+}
+
+@keyframes giftAppear {
+    from {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes heartBeat {
+    from {
+        transform: scale(0.9);
+    }
+
+    to {
+        transform: scale(1.2);
+    }
+}
+
+/* DASHBOARD */
+
+.dashboard {
+    width: 90%;
+    max-width: 850px;
+    margin: 30px auto;
+}
+
+.response-card {
+    background: white;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 18px;
+    text-align: left;
+    overflow-wrap: anywhere;
+    box-shadow: 0 5px 20px #e8c6d8;
+}
+
+.response-card h2 {
+    color: #d64b86;
+}
+
+.response-card p {
+    margin: 12px 0;
+}
+
+.delete-button {
+    background: #b83250;
+}
+
+.admin-box {
+    background: white;
+    padding: 35px;
+    width: 90%;
+    max-width: 400px;
+    margin: 100px auto;
+    border-radius: 20px;
+}
+
+.error {
+    color: red;
+}
+
+/* ANIMATIONS */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 500px) {
+
+    .container {
+        margin: 20px auto;
+    }
+
+    .page {
+        padding: 25px 12px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .person {
+        font-size: 55px;
+    }
+
+    .hand-flower {
+        font-size: 35px;
+    }
+
+}

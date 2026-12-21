@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Response Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <h1>💗 Visitor Responses</h1>
+
+    <h3>Total Visitors: {{ responses|length }}</h3>
+
+    <a href="{{ url_for('admin_logout') }}">
+        <button>Logout</button>
+    </a>
+
+    {% for response in responses %}
+
+    <div class="response-card">
+
+        <h2>👤 {{ response["visitor_name"] }}</h2>
+
+        <p>
+            🕒 {{ response["submitted_at"] }}
+        </p>
+
+        <h3>Visitor's Answers:</h3>
+
+        {% for question, answer in json.loads(response["answers"]).items() %}
+
+        <p>
+            <strong>{{ question }}:</strong>
+            {{ answer }}
+        </p>
+
+        {% endfor %}
+
+        <form
+            method="POST"
+            action="{{ url_for('delete_response', response_id=response['id']) }}"
+            onsubmit="return confirm('Delete this response?')"
+        >
+
+            <button class="delete-button">
+                Delete Response
+            </button>
+
+        </form>
+
+    </div>
+
+    {% else %}
+
+    <h2>No responses received yet! 💌</h2>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
